@@ -1,7 +1,13 @@
 import { useState, useEffect } from "react";
 import InterventiiList from "../components/InterventiiList.jsx";
 import InterventieForm from "../components/InterventieForm.jsx";
-import { fetchInterventii, createInterventie, updateInterventie, deleteInterventie } from "../api.js";
+import {
+  fetchInterventii,
+  fetchCategorii,
+  createInterventie,
+  updateInterventie,
+  deleteInterventie,
+} from "../api.js";
 import { MOTOCICLETE } from "../constants.js";
 import styles from "./InterventiiPage.module.css";
 
@@ -11,6 +17,7 @@ function temaInitiala() {
 
 export default function InterventiiPage() {
   const [interventii, setInterventii] = useState([]);
+  const [categorii, setCategorii] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -25,8 +32,14 @@ export default function InterventiiPage() {
 
     async function load() {
       try {
-        const data = await fetchInterventii();
-        if (!ignore) setInterventii(data);
+        const [dateInterventii, dateCategorii] = await Promise.all([
+          fetchInterventii(),
+          fetchCategorii(),
+        ]);
+        if (!ignore) {
+          setInterventii(dateInterventii);
+          setCategorii(dateCategorii);
+        }
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
@@ -40,7 +53,7 @@ export default function InterventiiPage() {
 
   async function handleAdd(taskData) {
     const creat = await createInterventie(taskData);
-    setInterventii((prev) => [...prev, creat]);
+    setInterventii((prev) => [creat, ...prev]);
   }
 
   async function handleToggle(id) {
@@ -145,7 +158,7 @@ ${active.length > 0 ? active.map((i) => `⏳ [${i.type}] ${i.title} — ${i.cost
 
           <div className={styles.formSection}>
             <h3>Adaugă Lucrare Nouă</h3>
-            <InterventieForm onAdd={handleAdd} />
+            <InterventieForm categorii={categorii} onSubmit={handleAdd} />
           </div>
         </aside>
 
@@ -224,7 +237,7 @@ ${active.length > 0 ? active.map((i) => `⏳ [${i.type}] ${i.title} — ${i.cost
       {showFisa && (
         <div className={styles.modalOverlay} onClick={() => setShowFisa(false)}>
           <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.modalHeader}>
+            <div className="modal-header">
               <h3>Fișă Tehnică: {MOTOCICLETE.find((m) => m.id === selectedMoto)?.nume}</h3>
               <button className={styles.btnClose} onClick={() => setShowFisa(false)}>✕</button>
             </div>

@@ -2,9 +2,6 @@
   "resource": "interventii",
   "title": "title",
   "done": "is_done",
-  "sample": {
-    "motoId": "honda",
-    "type": "Reparație",
-    "cost": "150"
-  }
+  "sample": { "motoId": "yamaha", "type": "Consumabile", "cost": 250, "categorie_id": 1 },
+  "categories": "categorii"
 }

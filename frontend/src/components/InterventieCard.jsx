@@ -29,6 +29,9 @@ export default function InterventieCard({ interventie, onToggle, onDelete }) {
           </Link>
           <div className={styles.tags}>
             <span className={`badge ${badgeClass}`}>{interventie.type}</span>
+            {interventie.categorie_nume && (
+              <span className={styles.categorie}>{interventie.categorie_nume}</span>
+            )}
             <span className={styles.costTag}>{interventie.cost} lei</span>
           </div>
         </div>

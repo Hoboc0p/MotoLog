@@ -4,12 +4,29 @@ import styles from "./InterventieForm.module.css";
 
 const MOTO_OPTIONS = MOTOCICLETE.filter((m) => m.id !== "toate");
 const TITLU_MAX = 80;
+const GOL = {
+  title: "",
+  motoId: "yamaha",
+  type: "Consumabile",
+  cost: "",
+  categorie_id: null,
+  is_done: false,
+};
 
-export default function InterventieForm({ onAdd }) {
-  const [titlu, setTitlu] = useState("");
-  const [motoId, setMotoId] = useState("yamaha");
-  const [type, setType] = useState("Consumabile");
-  const [cost, setCost] = useState("");
+export default function InterventieForm({
+  categorii = [],
+  initial = GOL,
+  onSubmit,
+  submitLabel = "Adaugă Lucrare",
+  resetDupaSalvare = true,
+  arataStatus = false,
+}) {
+  const [titlu, setTitlu] = useState(initial.title);
+  const [motoId, setMotoId] = useState(initial.motoId);
+  const [type, setType] = useState(initial.type);
+  const [cost, setCost] = useState(initial.cost ?? "");
+  const [categorieId, setCategorieId] = useState(initial.categorie_id ?? null);
+  const [isDone, setIsDone] = useState(Boolean(initial.is_done));
   const [eroare, setEroare] = useState("");
   const [trimite, setTrimite] = useState(false);
 
@@ -18,7 +35,9 @@ export default function InterventieForm({ onAdd }) {
     if (t === "") return "Titlul lucrării este obligatoriu.";
     if (t.length > TITLU_MAX) return `Titlul are maximum ${TITLU_MAX} de caractere.`;
     const costNum = Number(cost);
-    if (!cost || costNum < 0) return "Te rog introdu un cost valid (pozitiv).";
+    if (cost === "" || cost === null || !Number.isFinite(costNum) || costNum < 0) {
+      return "Te rog introdu un cost valid (pozitiv).";
+    }
     return "";
   }
 
@@ -34,17 +53,22 @@ export default function InterventieForm({ onAdd }) {
     setTrimite(true);
 
     try {
-      await onAdd({
+      await onSubmit({
         motoId,
         title: titlu.trim(),
         type,
         cost: Number(cost),
-        is_done: false
+        categorie_id: categorieId,
+        is_done: isDone,
       });
-      setTitlu("");
-      setCost("");
-      setMotoId("yamaha");
-      setType("Consumabile");
+      if (resetDupaSalvare) {
+        setTitlu(GOL.title);
+        setCost(GOL.cost);
+        setMotoId(GOL.motoId);
+        setType(GOL.type);
+        setCategorieId(GOL.categorie_id);
+        setIsDone(GOL.is_done);
+      }
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -82,7 +106,7 @@ export default function InterventieForm({ onAdd }) {
 
       <div className={styles.row}>
         <label>
-          Categorie
+          Tip intervenție
           <select
             value={type}
             onChange={(e) => setType(e.target.value)}
@@ -107,6 +131,36 @@ export default function InterventieForm({ onAdd }) {
         </label>
       </div>
 
+      <label>
+        Categorie sistem
+        <select
+          value={categorieId ?? ""}
+          onChange={(e) =>
+            setCategorieId(e.target.value === "" ? null : Number(e.target.value))
+          }
+          data-testid="form-categorie_id"
+        >
+          <option value="">Fără categorie</option>
+          {categorii.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nume}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {arataStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={isDone}
+            onChange={(e) => setIsDone(e.target.checked)}
+            data-testid="form-is_done"
+          />
+          Finalizat
+        </label>
+      )}
+
       {eroare && (
         <p className="error" data-testid="form-error">
           {eroare}
@@ -114,7 +168,7 @@ export default function InterventieForm({ onAdd }) {
       )}
 
       <button type="submit" disabled={trimite} className={styles.submitBtn} data-testid="form-submit">
-        {trimite ? "Se salvează..." : "Adaugă Lucrare"}
+        {trimite ? "Se salvează..." : submitLabel}
       </button>
     </form>
   );
