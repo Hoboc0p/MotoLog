@@ -176,3 +176,13 @@ docker compose up -d
 | S9-R5 | no CORS errors in the browser console | [backend/src/app.js](https://github.com/Hoboc0p/MotoLog/blob/487014ce67186baeca02a61611db2d2c97e0d197/backend/src/app.js#L7) | open console |
 | S9-R6 | README Stage 9 section + AI log | [README.md](https://github.com/Hoboc0p/MotoLog/blob/main/README.md#stage-9-own-backend), [ai-log/etapa-09.md](https://github.com/Hoboc0p/MotoLog/blob/main/ai-log/etapa-09.md#stage-9-ai-log) | read |
 | S9-R7 | commit "Stage 9" pushed | [commit](https://github.com/Hoboc0p/MotoLog/commit/487014ce67186baeca02a61611db2d2c97e0d197) | commit history |
+| --- | --- | --- | --- |
+| S10-R1 | three tables with primary and foreign keys | [database/schema.sql](https://github.com/Hoboc0p/MotoLog/blob/5ffca825c3679b237eaec3a88e26145a486733b4/database/schema.sql#L13-L41) | read |
+| S10-R2 | data survives server and container restart | [docker-compose.yml](https://github.com/Hoboc0p/MotoLog/blob/5ffca825c3679b237eaec3a88e26145a486733b4/docker-compose.yml#L13-L24) | restart, refresh |
+| S10-R3 | list shows the category name via JOIN | [backend/src/routes/interventii.js](https://github.com/Hoboc0p/MotoLog/blob/5ffca825c3679b237eaec3a88e26145a486733b4/backend/src/routes/interventii.js#L8-L13) | open the list |
+| S10-R4 | add, edit, toggle, delete from the UI | [frontend/src/pages/InterventieDetaliuPage.jsx](https://github.com/Hoboc0p/MotoLog/blob/5ffca825c3679b237eaec3a88e26145a486733b4/frontend/src/pages/InterventieDetaliuPage.jsx#L45-L148) | try each |
+| S10-R5 | no SQL built from client values | [backend/src/routes/interventii.js](https://github.com/Hoboc0p/MotoLog/blob/5ffca825c3679b237eaec3a88e26145a486733b4/backend/src/routes/interventii.js#L20-L91) | search for `${` in queries |
+| S10-R6 | .env not on GitHub, app user is not root | [.gitignore](https://github.com/Hoboc0p/MotoLog/blob/5ffca825c3679b237eaec3a88e26145a486733b4/.gitignore#L3), [backend/.env.example](https://github.com/Hoboc0p/MotoLog/blob/5ffca825c3679b237eaec3a88e26145a486733b4/backend/.env.example#L5) | repo file list |
+| S10-R7 | compose up starts the DB, down -v resets it | [docker-compose.yml](https://github.com/Hoboc0p/MotoLog/blob/main/docker-compose.yml) | run both |
+| S10-R8 | README Stage 10 section + AI log | [README.md](https://github.com/Hoboc0p/MotoLog/blob/main/README.md#stage-10-mariadb-and-full-crud), [ai-log/etapa-10.md](https://github.com/Hoboc0p/MotoLog/blob/main/ai-log/etapa-10.md#stage-10-ai-log) | read |
+| S10-R9 | commit "Stage 10" pushed | [commit](https://github.com/Hoboc0p/MotoLog/commit/5ffca825c3679b237eaec3a88e26145a486733b4) | commit history |
