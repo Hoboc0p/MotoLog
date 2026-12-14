@@ -3,7 +3,9 @@ import { pool } from "../db.js";
 import { parseId, valideazaInterventie } from "../validation.js";
 
 const router = Router();
-const DEMO_USER_ID = 1;
+
+// Regula de proprietate: fiecare interogare filtrează după req.user.id,
+// adică după id-ul din token, niciodată după un user_id trimis de client.
 
 const SELECT_INTERVENTIE = `
   SELECT i.id, i.motoId, i.title, i.type, i.cost, i.is_done, i.categorie_id,
@@ -30,7 +32,7 @@ async function loadInterventie(req, res) {
     res.status(400).json({ error: "Id invalid" });
     return null;
   }
-  const item = await getInterventie(id, DEMO_USER_ID);
+  const item = await getInterventie(id, req.user.id);
   if (!item) {
     res.status(404).json({ error: "Intervenția nu există" });
     return null;
@@ -41,7 +43,7 @@ async function loadInterventie(req, res) {
 router.get("/", async (req, res) => {
   const [rows] = await pool.query(
     `${SELECT_INTERVENTIE} WHERE i.user_id = ? ORDER BY i.is_done ASC, i.created_at DESC, i.id DESC`,
-    [DEMO_USER_ID]
+    [req.user.id]
   );
   res.json(rows.map(mapInterventie));
 });
@@ -59,9 +61,9 @@ router.post("/", async (req, res) => {
   const [result] = await pool.query(
     `INSERT INTO interventii (user_id, categorie_id, motoId, title, type, cost, is_done)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
-    [DEMO_USER_ID, date.categorie_id, date.motoId, date.title, date.type, date.cost, date.is_done]
+    [req.user.id, date.categorie_id, date.motoId, date.title, date.type, date.cost, date.is_done]
   );
-  res.status(201).json(await getInterventie(result.insertId, DEMO_USER_ID));
+  res.status(201).json(await getInterventie(result.insertId, req.user.id));
 });
 
 router.patch("/:id", async (req, res) => {
@@ -79,9 +81,9 @@ router.patch("/:id", async (req, res) => {
   const set = coloane.map((col) => `${col} = ?`).join(", ");
   await pool.query(
     `UPDATE interventii SET ${set} WHERE id = ? AND user_id = ?`,
-    [...coloane.map((col) => date[col]), item.id, DEMO_USER_ID]
+    [...coloane.map((col) => date[col]), item.id, req.user.id]
   );
-  res.json(await getInterventie(item.id, DEMO_USER_ID));
+  res.json(await getInterventie(item.id, req.user.id));
 });
 
 router.delete("/:id", async (req, res) => {
@@ -90,7 +92,7 @@ router.delete("/:id", async (req, res) => {
 
   await pool.query("DELETE FROM interventii WHERE id = ? AND user_id = ?", [
     item.id,
-    DEMO_USER_ID,
+    req.user.id,
   ]);
   res.status(204).end();
 });

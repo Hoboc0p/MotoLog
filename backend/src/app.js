@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import interventiiRouter from "./routes/interventii.js";
 import categoriiRouter from "./routes/categorii.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -12,7 +14,8 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/interventii", interventiiRouter);
+app.use("/auth", authRouter);
+app.use("/interventii", requireAuth, interventiiRouter);
 app.use("/categorii", categoriiRouter);
 
 app.use((req, res) => {

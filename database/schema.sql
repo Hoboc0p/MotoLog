@@ -45,11 +45,15 @@ INSERT INTO categorii (nume) VALUES
   ('Frâne & Suspensie'),
   ('Electrice & Consumabile');
 
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@motolog.local', 'not-set-until-s11');
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@motolog.local',
+   '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC'),
+  (2, 'Bogdan Demo', 'bogdan@motolog.local',
+   '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC');
 
 INSERT INTO interventii (user_id, categorie_id, motoId, title, type, cost, is_done) VALUES
   (1, 1, 'yamaha', 'Schimb ulei și filtru', 'Consumabile', 350, FALSE),
   (1, 1, 'honda', 'Curățare și ungere lanț', 'Consumabile', 80, TRUE),
   (1, 2, 'kawasaki', 'Verificare plăcuțe frână', 'Inspecție', 120, FALSE),
-  (1, NULL, 'yamaha', 'Verificare generală sezon', 'Inspecție', 150, FALSE);
+  (2, 2, 'yamaha', 'Reglaj suspensie față', 'Reparație', 280, FALSE),
+  (2, NULL, 'honda', 'Verificare generală sezon', 'Inspecție', 150, FALSE);

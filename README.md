@@ -40,7 +40,8 @@ Open `index.html` in a browser. No build step, no server.
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. moto.js holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -95,6 +96,12 @@ cp .env.example .env
 cp backend/.env.example backend/.env
 
 docker compose up -d
+
+## Stage 11: authentication
+Register and login with hashed passwords and JWT. Every task belongs to a
+user, and the user id always comes from the token, never from the request
+body. Demo accounts: ana@taskflow.local and bogdan@taskflow.local,
+password parola123.
 
 
 ## Checklist
